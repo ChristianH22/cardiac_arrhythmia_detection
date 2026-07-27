@@ -1,0 +1,46 @@
+# Ignore the .env file
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Ignore the .cache directory
+.cache
+
+# Ignore the .history directory
+.history
+
+# Ignore the .vscode directory
+.vscode
+
+# Ignore build output directory
+dist/**
+build/**
+
+# Ignore compiled Python files
+*.pyo
+*.pyc
+__pycache__
+
+# Ignore mypy cache
+.mypy_cache
+
+# Ignore pytest cache
+.pytest_cache
+
+# Ignore venv
+venv/
+.venv/
+
+# Ignore coverage reports
+coverage
+coverage/
+coverage.*
+
+# Ignore logs
+logs/**
+*.log
+
+# Ignore Data
+/data

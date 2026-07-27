@@ -1,0 +1,62 @@
+exclude = [
+    ".git",
+    ".vscode",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".hatchling",
+    ".tox",
+    ".ruff_cache",
+    ".ruff",
+    ".ruff.toml",
+    ".ruff.lock",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    "logs",
+    "site-packages",
+    "node_modules",
+    "package-lock.json",
+    "*.ipynb"
+]
+
+line-length=88
+indent-width=4
+target-version="py38"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    "E203",
+    "E501",
+    "E731",
+    "E741",
+    "E722"
+]
+fixable = ["ALL"]
+unfixable = []
+extend-select = [
+  'D', #pydocstyle
+  'E', 'W', # pycodestyle
+  'F', #pyflakes
+  'I', # sort imports
+  'UP', #pyupgrade
+  "RUF",  # ruff dev's own rules
+  "SIM", # pyflakes simplicity
+  "C90", # more complexity rules
+]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.isort]
+combine-as-imports = true
+split-on-trailing-comma = false
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+skip-magic-trailing-comma = false

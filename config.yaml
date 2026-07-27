@@ -1,0 +1,78 @@
+# Neural Architecture Search Configuration
+
+# Output directory for all experiments
+output_dir: "~/Projects/ecg_nas/ecg_nas_experiments"
+
+# Experiment name (will create a subdirectory)
+experiment_name: "nas_experiment"
+
+# Log directory
+log_dir: "~/Projects/ecg_nas/ecg_nas_experiments/logs"
+
+# Evolution parameters
+population: 20
+cycles: 50
+crossover: true
+init_chan: 16
+exp_factor: 2
+length: 3
+drop_skip: true
+
+# NAS search space and model configuration
+max_edges: 9
+nodes: 5
+
+# Use space parameter in CLI instead of search_space for proper formatting
+# Format should be {filter}-{channels}: 1x3-12, 1x5-3, or 1x3_1x5-12
+space: "1x3-12"
+activation: "relu6"
+
+# Data parameters
+data_channels: 12
+
+# Spatial reduction parameters
+reduce_spatial: false
+reduce_spatial_factor: 2
+
+# Random seed for reproducibility (optional)
+seed: 42
+
+# File paths (optional - will default to experiment directory)
+# mermaid_file: "evolution_graphs.md"
+
+# Training parameters
+model: "Simple1DCNN"
+model_params:
+  conv1_in: 12
+  conv1_out: 32
+  conv1_kernel_size: 5
+  padding: 2
+optimizer: "adam"
+optimizer_params:
+  lr: 0.001
+loss_function: "focal_loss"
+loss_params: {}
+
+epochs: 10
+learning_rate: 0.01
+batch_size: 32
+shuffle: true
+
+# Early stopping parameters
+early_stopping: false
+early_stopping_patience: 5
+
+# Checkpointing parameters
+checkpointing: false
+checkpoint_path: null
+
+# Metrics to evaluate
+metrics:
+  - "accuracy"
+
+# Hardware configuration
+device: "cpu"  # Use "cuda" for GPU
+
+# Dataset and label type
+dataset: "ptbxl"
+label_type: "multi-class"
